@@ -1,0 +1,17 @@
+# Local environment and secrets
+.env
+.env.*
+*.pem
+*.key
+secrets/
+.credentials/
+
+# Editor / operating system
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local exports
+*.log
+*.tmp
