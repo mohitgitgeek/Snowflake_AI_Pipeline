@@ -1,0 +1,24 @@
+-- 01_load_data.sql
+-- First upload data/registrations.csv to @EVENT_LAB.RAW.EVENT_STAGE using Snowsight.
+-- Ensure the staged filename is exactly registrations.csv.
+
+USE WAREHOUSE EVENT_LAB_WH;
+USE DATABASE EVENT_LAB;
+USE SCHEMA RAW;
+
+COPY INTO RAW.REGISTRATIONS
+FROM @RAW.EVENT_STAGE
+FILES = ('registrations.csv')
+FILE_FORMAT = (FORMAT_NAME = RAW.CSV_FORMAT)
+ON_ERROR = 'ABORT_STATEMENT';
+
+-- Inspect COPY results in the worksheet output, then validate the loaded rows.
+SELECT
+  COUNT(*) AS TOTAL_REGISTRATIONS,
+  COUNT_IF(REGISTRATION_ID IS NULL) AS NULL_REGISTRATION_IDS,
+  COUNT_IF(EVENT_NAME IS NULL) AS NULL_EVENT_NAMES
+FROM RAW.REGISTRATIONS;
+
+SELECT *
+FROM RAW.REGISTRATIONS
+ORDER BY REGISTRATION_ID;
