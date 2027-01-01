@@ -1,0 +1,6 @@
+REGISTRATION_ID,EVENT_NAME,ATTENDEE_ID,TICKET_TYPE,TICKET_PRICE,REGISTRATION_DATE
+1,AI Summit Chennai,101,Premium,999,2026-11-21
+2,AI Summit Chennai,102,Standard,499,2026-11-21
+3,Cloud Developer Day,103,Free,0,2026-11-22
+4,Data Engineering Meetup,104,Standard,299,2026-11-22
+5,Cloud Developer Day,105,Premium,799,2026-11-22
